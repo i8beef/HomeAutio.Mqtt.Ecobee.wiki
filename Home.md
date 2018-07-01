@@ -12,3 +12,17 @@ In order to use this, you have to register the application with Ecobee.
 10. Go back to the command prompt where `HomeAutio.Mqtt.Ecobee.exe auth` is still running and hit enter. This will write out a cached authorization token to the file system, and you can now install the service and run it.
 
 To install the service, run `HomeAutio.Mqtt.Ecobee.exe install`. It should now be visible in the Windows Services list as 'HomeAutio.Mqtt.Ecobee'.
+
+# Docker command
+
+The command below will run a container with the following configuration:
+
+1. Allow Docker to manage restarting the container on exit.
+2. Run container as user with ID 1000.
+3. Run in interactive mode (-it).
+4. Mount config file appsettings.json in readonly mode. Note, you might want to run this initially without the ro to get a default settings file generated.
+5. Mount a token.txt file for Logitech token caching.
+6. Mount a directory for log files.
+7. Pass the local timezone as an environment variable
+
+`docker run --restart=always --name homeautio.mqtt.ecobee--user=1000 -it -v /srv/homeautio.mqtt.ecobee/appsettings.json:/app/appsettings.json:ro -v /srv/homeautio.mqtt.ecobee/token.txt:/app/token.txt -v /srv/homeautio.mqtt.ecobee/logs:/app/logs -e TZ=America/New_York i8beef/homeautio.mqtt.ecobee:latest`
