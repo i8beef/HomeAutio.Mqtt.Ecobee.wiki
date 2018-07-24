@@ -20,9 +20,9 @@ The command below will run a container with the following configuration:
 1. Allow Docker to manage restarting the container on exit.
 2. Run container as user with ID 1000.
 3. Run in interactive mode (-it).
-4. Mount config file appsettings.json in readonly mode. Note, you might want to run this initially without the ro to get a default settings file generated.
+4. Mount override config file appsettings.Production.json in readonly mode. Note, you can copy the appsettings.json file from this repo to start with this.
 5. Mount a token.txt file for Logitech token caching.
 6. Mount a directory for log files.
 7. Pass the local timezone as an environment variable
 
-`docker run --restart=always --name homeautio.mqtt.ecobee--user=1000 -it -v /srv/homeautio.mqtt.ecobee/appsettings.json:/app/appsettings.json:ro -v /srv/homeautio.mqtt.ecobee/token.txt:/app/token.txt -v /srv/homeautio.mqtt.ecobee/logs:/app/logs -e TZ=America/New_York i8beef/homeautio.mqtt.ecobee:latest`
+`docker run --restart=always --name homeautio.mqtt.ecobee--user=1000 -it -v /srv/homeautio.mqtt.ecobee/appsettings.Production.json:/app/appsettings.Production.json:ro -v /srv/homeautio.mqtt.ecobee/token.txt:/app/token.txt -v /srv/homeautio.mqtt.ecobee/logs:/app/logs -e TZ=America/New_York i8beef/homeautio.mqtt.ecobee:latest`
