@@ -6,12 +6,14 @@ In order to use this, you have to register the application with Ecobee.
 4. For application name, choose a unique value. <username>-homeautio works good. Enter some description.
 5. Set Authorization mode to "ecobee Pin".
 6. Click save and note the API key that is provided. Copy this value in the configuration file value "ecobeeAppKey".
-7. Run the command `HomeAutio.Mqtt.Ecobee.exe auth`. This will provide you with a four character code. Copy this code and go back to the Ecobee site.
-8. Click on the menu in the upper right hand corner and go to "My Apps".
-9. Click on "Add application", put in the four character code, and click validate.
-10. Go back to the command prompt where `HomeAutio.Mqtt.Ecobee.exe auth` is still running and hit enter. This will write out a cached authorization token to the file system, and you can now install the service and run it.
 
-To install the service, run `HomeAutio.Mqtt.Ecobee.exe install`. It should now be visible in the Windows Services list as 'HomeAutio.Mqtt.Ecobee'.
+Now you must start the application
+1. Run the command `HomeAutio.Mqtt.Ecobee.exe`. This will provide you with a four character code. Copy this code and go back to the Ecobee site.
+2. Click on the menu in the upper right hand corner and go to "My Apps".
+3. Click on "Add application", put in the four character code, and click validate.
+4. Go back to the command prompt where `HomeAutio.Mqtt.Ecobee.exe` is still running and hit enter. This will write out a cached authorization token to the file system.
+
+If doing this with the Docker instance, you can mount an *empty* `token.txt` file into the container to trigger the above interactive mode prompts. Without a token, the container will just continuously crash, so you will have to startup initially in an "interactive mode" with the container so that you can follow the prompts to complete this step. The command below will do that, and once started up you can just use "Ctrl + p, Ctrl + q" to detach from the instance. 
 
 # Docker command
 
