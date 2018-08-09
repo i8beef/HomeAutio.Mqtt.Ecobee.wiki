@@ -8,7 +8,7 @@ In order to use this, you have to register the application with Ecobee.
 6. Click save and note the API key that is provided. Copy this value in the configuration file value "ecobeeAppKey".
 
 Now you must start the application
-1. Run the command `HomeAutio.Mqtt.Ecobee.exe`. This will provide you with a four character code. Copy this code and go back to the Ecobee site.
+1. Run the command `HomeAutio.Mqtt.Ecobee.exe` (Or start the Docker container in interactive mode). This will provide you with a four character code. Copy this code and go back to the Ecobee site.
 2. Click on the menu in the upper right hand corner and go to "My Apps".
 3. Click on "Add application", put in the four character code, and click validate.
 4. Go back to the command prompt where `HomeAutio.Mqtt.Ecobee.exe` is still running and hit enter. This will write out a cached authorization token to the file system.
